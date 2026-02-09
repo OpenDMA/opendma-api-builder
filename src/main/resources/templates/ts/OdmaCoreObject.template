@@ -68,7 +68,7 @@ export interface OdmaCoreObject {
 
 }
 
-export function isOdmaObject(obj: any): obj is OdmaObject {
+export function isOdmaCoreObject(obj: any): obj is OdmaCoreObject {
     return (
         obj &&
         typeof obj.getProperty === 'function' &&
