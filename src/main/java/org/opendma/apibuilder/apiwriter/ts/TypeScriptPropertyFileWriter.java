@@ -85,7 +85,7 @@ public class TypeScriptPropertyFileWriter extends AbstractPropertyFileWriter
             out.println("     * @returns The OdmaId of the "+scalarName+" value of this property");
             out.println("     * @throws OdmaInvalidDataTypeError If the data type of this property is not a single-valued "+scalarName+".");
             out.println("     */");
-            out.println("    get"+scalarName+"Id(): OdmaId;");
+            out.println("    get"+scalarName+"Id(): OdmaId | null;");
 		}
     }
 

@@ -1,5 +1,25 @@
 import { isOdmaObject } from './OdmaObject';
 import { isOdmaContent } from './OdmaContent';
+import { PropertyResolutionState } from './OdmaProperty';
+
+export interface OdmaLazyPropertyValueProvider {
+
+  /**
+   * Indicates of the OdmaId of a referenced object is available without a round-trip to a back-end system.
+   */
+  hasReferenceId(): boolean;
+
+  /**
+   * Get the OdmaId of a referenced object, if available. Returns null otherwise.
+   */
+  getReferenceId(): OdmaId | null;
+
+  /**
+   * Resolves the value of the property when accessed.
+   */
+  resolvePropertyValue(): any;
+
+}
 
 /**
  * Class OdmaPropertyImpl

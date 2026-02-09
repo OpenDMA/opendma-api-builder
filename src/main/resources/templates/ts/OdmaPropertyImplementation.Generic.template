@@ -10,6 +10,9 @@
     
     /** the value of this property */
     protected value: any;
+
+    /** property value provider for lazy property resolution */
+    protected valueProvider: OdmaLazyPropertyValueProvider | null = null;
     
     /** flag indicating if the value of this property has changed */
     protected dirty: boolean;
@@ -50,12 +53,21 @@
         return this.dataType;
     }
 
+    private enforceValue(): void {
+        if (this.valueProvider == null) return;
+
+        this.setValueInternal(this.valueProvider.resolvePropertyValue());
+        this.dirty = false;
+        this.valueProvider = null;
+    }
+
     /**
      * Gets the value of this property. The concrete object returned by this method
      * depends on the data type of this property.
      * @returns The value of the property.
      */
     getValue(): any {
+        this.enforceValue();
         return this.value;
     }
 
@@ -86,8 +98,29 @@
     /**
      * Indicates if the value of this property is immediately available can be read without a round-trip to a back-end system.
      * @abstract
-     * @returns `true` if the value is immediately available, `false` if reading this value requires a round-trip to a back-end system.
+     * @returns The availability state of this property value.
      */
-    isResolved(): boolean {
-        return true;
+    getResolutionState(): PropertyResolutionState {
+        if(this.valueProvider == null) {
+            return PropertyResolutionState.RESOLVED;
+        } else if(this.valueProvider.hasReferenceId()) {
+            return PropertyResolutionState.IDRESOLVED;
+        } else {
+            return PropertyResolutionState.UNRESOLVED;
+        }
+    }
+ 
+    /**
+     * Sets the value of this property. The type and class of the given newValue has to match the
+     * data type of this OdmaProperty.
+     * @param newValue The new value to set.
+     * @throws OdmaInvalidDataTypeError If the type of the newValue does not match the data type of this OdmaProperty.
+     * @throws OdmaAccessDeniedError If this OdmaProperty is read-only or cannot be set by the current user.
+     */
+    setValue(newValue: any): void {
+        if(this.readOnly) {
+            throw new OdmaAccessDeniedError("Cannot modify a read-only property.");
+        }
+        this.setValueInternal(newValue);
+        this.valueProvider = null;
     }

@@ -58,17 +58,7 @@ public class TypeScriptPropertyImplementationFileWriter extends AbstractProperty
             out.println(templateLine);
         }
         out.println("");
-        out.println("    /**");
-        out.println("     * Sets the value of this property. The type and class of the given newValue has to match the");
-        out.println("     * data type of this OdmaProperty.");
-        out.println("     * @param newValue The new value to set.");
-        out.println("     * @throws OdmaInvalidDataTypeError If the type of the newValue does not match the data type of this OdmaProperty.");
-        out.println("     * @throws OdmaAccessDeniedError If this OdmaProperty is read-only or cannot be set by the current user.");
-        out.println("     */");
-        out.println("    setValue(newValue: any): void {");
-        out.println("        if(this.readOnly) {");
-        out.println("            throw new OdmaAccessDeniedError(\"Cannot modify a read-only property.\");");
-        out.println("        }");
+        out.println("    protected setValueInternal(newValue: any): void {");
         out.println("        if(newValue == null) {");
         out.println("            if(this.multiValue) {");
         out.println("                throw new OdmaInvalidDataTypeError(\"Multi-valued properties must not be `null`. If a value is not required, the collection can be empty.\");");
@@ -204,6 +194,7 @@ public class TypeScriptPropertyImplementationFileWriter extends AbstractProperty
         String constantScalarTypeName = scalarTypeDescription.getName().toUpperCase();
         out.println("        if( (this.multiValue == false) && (this.dataType == OdmaType."+constantScalarTypeName+") )");
         out.println("        {");
+        out.println("            this.enforceValue();");
         out.println("            return this.value;");
         out.println("        }");
         out.println("        else");
@@ -211,6 +202,53 @@ public class TypeScriptPropertyImplementationFileWriter extends AbstractProperty
         out.println("            throw new OdmaInvalidDataTypeError(\"This property has a different data type and/or cardinality. It cannot return values with `get"+scalarName+"()`\");");
         out.println("        }");
         out.println("    }");
+        if(scalarTypeDescription.isReference())
+        {
+            out.println("");
+            out.println("    /**");
+            out.println("     * Returns the OdmaId of the <code>"+scalarName+"</code> if and only if");
+            out.println("     * the data type of this property is a single valued "+scalarName+".");
+            out.println("     * ");
+            out.println("     * Based on the PropertyResolutionState, it is possible that this OdmaId is immediately available");
+            out.println("     * while the OdmaObject requires an additional round-trip to the server.");
+            out.println("     * ");
+            out.println("     * @returns The OdmaId of the "+scalarName+" value of this property");
+            out.println("     * @throws OdmaInvalidDataTypeError If the data type of this property is not a single-valued "+scalarName+".");
+            out.println("     */");
+            out.println("    get"+scalarName+"Id(): OdmaId | null {");
+            out.println("        if( (this.multiValue == false) && (this.dataType == OdmaType."+constantScalarTypeName+") )");
+            out.println("        {");
+            out.println("            if(this.valueProvider == null) {");
+            out.println("                if(this.value != null) {");
+            out.println("                    if(isOdmaObject(this.value)) {");
+            out.println("                        return this.value.getId();");
+            out.println("                    } else {");
+            out.println("                        throw new OdmaError(\"Internal error. Reference value is expected to be instance of OdmaObject\");");
+            out.println("                    }");
+            out.println("                } else {");
+            out.println("                    return null;");
+            out.println("                }");
+            out.println("            } else if(this.valueProvider.hasReferenceId()) {");
+            out.println("                return this.valueProvider.getReferenceId();");
+            out.println("            } else {");
+            out.println("                this.enforceValue();");
+            out.println("                if(this.value != null) {");
+            out.println("                    if(isOdmaObject(this.value)) {");
+            out.println("                        return this.value.getId();");
+            out.println("                    } else {");
+            out.println("                        throw new OdmaError(\"Internal error. Reference value is expected to be instance of OdmaObject\");");
+            out.println("                    }");
+            out.println("                } else {");
+            out.println("                    return null;");
+            out.println("                }");
+            out.println("            }");
+            out.println("        }");
+            out.println("        else");
+            out.println("        {");
+            out.println("            throw new OdmaInvalidDataTypeError(\"This property has a different data type and/or cardinality. It cannot return values with `get"+scalarName+"()`\");");
+            out.println("        }");
+            out.println("    }");
+        }
     }
 
     protected void writeMultiValueScalarAccess(ScalarTypeDescription scalarTypeDescription, PrintWriter out) throws IOException
@@ -229,6 +267,7 @@ public class TypeScriptPropertyImplementationFileWriter extends AbstractProperty
         String constantScalarTypeName = scalarTypeDescription.getName().toUpperCase();
         out.println("        if( (this.multiValue == true) && (this.dataType == OdmaType."+constantScalarTypeName+") )");
         out.println("        {");
+        out.println("            this.enforceValue();");
         out.println("            return this.value;");
         out.println("        }");
         out.println("        else");
