@@ -9,7 +9,7 @@ export interface OdmaContent {
      *
      * @return A ReadableStream for reading the content's binary data.
      */
-    getStream(): ReadableStream | NodeJS.ReadableStream;  // Browser or Node.js stream
+    getStream(): ReadableStream;
 
     /**
      * Gets the size of the content in bytes.
