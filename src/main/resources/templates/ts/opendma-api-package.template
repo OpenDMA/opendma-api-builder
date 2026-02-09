@@ -1,15 +1,41 @@
 {
+
   "name": "@opendma/api",
-  "version": "{{version}}",
-  "description": "",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
+  "version": "{{version}}.0",
+  "description": "TypeScript/JavaScript API for OpenDMA",
   "license": "Apache-2.0",
+  "author": "Stefan Kopf, OpenDMA Contributors",
+
+  "type": "module",
+
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+
   "devDependencies": {
+    "typescript": "^5.0.0",
+    "tsup": "^8.0.0",
     "@types/node": ">=18.0.0"
   }
+
 }

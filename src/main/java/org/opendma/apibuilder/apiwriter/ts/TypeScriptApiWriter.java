@@ -201,9 +201,10 @@ public class TypeScriptApiWriter extends AbstractApiWriter
         opendmaApiProjectFolder.mkdirs();
         opendmaApiSourceFolder = new File(opendmaApiProjectFolder, "src");
         opendmaApiSourceFolder.mkdirs();
-        // opendma-api package.json and tsconfig.json
+        // opendma-api package.json, tsconfig.json and tsup.config.ts
         copyTemplateToStream("opendma-api-package", new FileOutputStream(new File(opendmaApiProjectFolder, "package.json")), resolver);
         copyTemplateToStream("opendma-api-tsconfig", new FileOutputStream(new File(opendmaApiProjectFolder, "tsconfig.json")), resolver);
+        copyTemplateToStream("tsup-config", new FileOutputStream(new File(opendmaApiProjectFolder, "tsup.config.ts")), resolver);
         // README.md
         copyTemplateToStream("README", new FileOutputStream(new File(opendmaApiProjectFolder, "README.md")), resolver);
         // LICENSE
