@@ -281,6 +281,18 @@
         </Property>
 
         <Property namespace="opendma"
+                  name="FullTextSearchable"
+                  apiName="FullTextSearchable"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if instances of this class can be retrieved in a full-text search expression (FTSE)</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
                   name="SubClasses"
                   apiName="SubClasses"
                   readOnly="true"
@@ -431,6 +443,18 @@
                   hidden="false"
                   system="true">
             <Abstract>Indicates if instances of this property are owned and managed by the system</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Filterable"
+                  apiName="Filterable"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this property can be part of a filter expression</Abstract>
         </Property>
 
         <Property namespace="opendma"
