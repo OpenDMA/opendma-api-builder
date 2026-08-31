@@ -620,6 +620,19 @@
         <Description>A Repository represents a place where all Objects are stored. It often constitues a data isolation boundary where objects with different management requirements or access restrictions are separated into different repositories. Qualified names of classes and properties as well as unique object identifiers are only unique within a repository. They can be reused across different repositories. Object references are limited in scope within a single repository.</Description>
 
         <Property namespace="opendma"
+                  name="RepositoryId"
+                  apiName="RepositoryId"
+                  readOnly="true"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>unique repository identifier</Abstract>
+            <Description>This identifier must be immutable during the lifetime of this repository. You can use it to refer to this repository and retrieve it again at a later time.</Description>
+        </Property>
+
+        <Property namespace="opendma"
                   name="Name"
                   apiName="Name"
                   readOnly="false"
