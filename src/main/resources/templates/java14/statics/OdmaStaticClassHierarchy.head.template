@@ -286,3 +286,11 @@ public class OdmaStaticClassHierarchy
         return false;
     }
     
+    public boolean getFullTextSearchable(OdmaQName className) {
+        return false;
+    }
+    
+    public boolean getFilterable(OdmaQName propertyName) {
+        return false;
+    }
+    

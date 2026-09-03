@@ -632,7 +632,7 @@ public class JavaApiWriter extends AbstractApiWriter
         out.println("");
         out.println("public class OdmaStaticSystemPropertyInfo"+className+propName+" extends OdmaStaticSystemPropertyInfo {");
         out.println("");
-        out.println("    public OdmaStaticSystemPropertyInfo"+className+propName+"() throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {");
+        out.println("    public OdmaStaticSystemPropertyInfo"+className+propName+"(boolean filterable) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {");
         // iterate through all properties defined in the propertyInfo class
         Iterator<PropertyDescription> itDeclaredPropertyInfoProperties = apiDescription.getPropertyInfoClass().getPropertyDescriptions().iterator();
         while(itDeclaredPropertyInfoProperties.hasNext())
@@ -697,6 +697,10 @@ public class JavaApiWriter extends AbstractApiWriter
         {
             printX(out,"SYSTEM",(propertyDescription.getSystem()?"Boolean.TRUE":"Boolean.FALSE"),"BOOLEAN");
         }
+        else if(pn.equals("FILTERABLE"))
+        {
+            printX(out,"FILTERABLE","(filterable?Boolean.TRUE:Boolean.FALSE)","BOOLEAN");
+        }
         else if(pn.equals("CHOICES"))
         {
             printXMultivalue(out,"CHOICES","Collections.unmodifiableList(new ArrayList<OdmaObject>(0))","REFERENCE");
@@ -735,7 +739,7 @@ public class JavaApiWriter extends AbstractApiWriter
         out.println("public class OdmaStaticSystemClass"+className+" extends OdmaStaticSystemClass");
         out.println("{");
         out.println("");
-        out.println("    public OdmaStaticSystemClass"+className+"(OdmaStaticSystemClass superClass, Iterable<OdmaClass> subClasses, Iterable<OdmaClass> includedAspects, Iterable<OdmaPropertyInfo> declaredProperties, boolean retrievable, boolean searchable) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException");
+        out.println("    public OdmaStaticSystemClass"+className+"(OdmaStaticSystemClass superClass, Iterable<OdmaClass> subClasses, Iterable<OdmaClass> includedAspects, Iterable<OdmaPropertyInfo> declaredProperties, boolean retrievable, boolean searchable, boolean fullTextSearchable) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException");
         out.println("    {");
         out.println("        super(subClasses);");
         // iterate through all properties defined in the propertyInfo class
@@ -810,6 +814,10 @@ public class JavaApiWriter extends AbstractApiWriter
         {
             printX(out,"SEARCHABLE","(searchable?Boolean.TRUE:Boolean.FALSE)","BOOLEAN");
         }
+        else if(pn.equals("FULLTEXTSEARCHABLE"))
+        {
+            printX(out,"FULLTEXTSEARCHABLE","(fullTextSearchable?Boolean.TRUE:Boolean.FALSE)","BOOLEAN");
+        }
         else if(pn.equals("PROPERTIES"))
         {
             // the properties property is created by the buildProperties() method
@@ -847,7 +855,7 @@ public class JavaApiWriter extends AbstractApiWriter
                 PropertyDescription propertyDescription = itPropertyDescriptions.next();
                 String propName = propertyDescription.getOdmaName().getName();
                 String constantPropertyName = "PROPERTY_" + propName.toUpperCase();
-                out.println("        registerPropertyInfo(OdmaCommonNames."+constantClassName+", OdmaCommonNames."+constantPropertyName+", new OdmaStaticSystemPropertyInfo"+className+propName+"());");
+                out.println("        registerPropertyInfo(OdmaCommonNames."+constantClassName+", OdmaCommonNames."+constantPropertyName+", new OdmaStaticSystemPropertyInfo"+className+propName+"(getFilterable(OdmaCommonNames."+constantClassName+",OdmaCommonNames."+constantPropertyName+")));");
             }
         }
         itClassDescriptions = apiDescription.getDescribedClasses().iterator();
@@ -868,7 +876,7 @@ public class JavaApiWriter extends AbstractApiWriter
                 out.println("        declaredProperties.add(getPropertyInfo(OdmaCommonNames."+constantClassName+", OdmaCommonNames."+constantPropertyName+"));");
             }
             String parentClassExpression = (classDescription.getExtendsOdmaName()==null) ? "null" : "getClassInfo(OdmaCommonNames.CLASS_"+classDescription.getExtendsOdmaName().getName().toUpperCase()+")";
-            out.println("        ssc = new OdmaStaticSystemClass"+className+"("+parentClassExpression+", getSubClasses(OdmaCommonNames."+constantClassName+"), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames."+constantClassName+"), getSearchable(OdmaCommonNames."+constantClassName+"));");
+            out.println("        ssc = new OdmaStaticSystemClass"+className+"("+parentClassExpression+", getSubClasses(OdmaCommonNames."+constantClassName+"), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames."+constantClassName+"), getSearchable(OdmaCommonNames."+constantClassName+"), getFullTextSearchable(OdmaCommonNames."+constantClassName+"));");
             if(classDescription.getExtendsOdmaName() != null)
             {
                 out.println("        registerSubClass(OdmaCommonNames.CLASS_"+classDescription.getExtendsOdmaName().getName().toUpperCase()+", ssc);");
