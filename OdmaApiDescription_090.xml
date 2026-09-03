@@ -448,7 +448,7 @@
         <Property namespace="opendma"
                   name="Filterable"
                   apiName="Filterable"
-                  readOnly="false"
+                  readOnly="true"
                   required="true"
                   dataType="boolean"
                   multiValue="false"
