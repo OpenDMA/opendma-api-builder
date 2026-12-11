@@ -48,6 +48,27 @@ export interface OdmaSession {
   ): OdmaObject;
 
   /**
+   * Returns the OdmaClass object for the class or aspect identified
+   * by the given qualified name.
+   *
+   * @param classOrAspectName - The qualified name of the aspect or class to return
+   * @returns The class or aspect identified by the given qualified name
+   * @throws OdmaObjectNotFoundError If no class or aspect with the given qualified name exists or the current account has no access
+   */
+  getType(classOrAspectName): OdmaClass;
+    
+    /**
+     * Returns the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name.
+     * 
+     * @param classOrAspectName the qualified name of the aspect or class to return
+     * 
+     * @return the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name
+     * 
+     * @throws OdmaObjectNotFoundException if no class or aspect with the given qualified name exists or the current account has no access
+     */
+    OdmaClass getType(OdmaQName classOrAspectName) throws OdmaObjectNotFoundException;
+
+  /**
    * Performs a search operation against a repository and returns the result.
    *
    * @param repositoryId - The id of the repository to retrieve the object from

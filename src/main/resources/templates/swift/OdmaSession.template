@@ -40,6 +40,17 @@ protocol OdmaSession {
         objectId: OdmaId,
         propertyNames: [OdmaQName]?
     ) throws -> OdmaObject
+    
+    /// Returns the OdmaClass object for the class or aspect identified by the given qualified name.
+    ///
+    /// - Parameters:
+    ///   - classOrAspectName: The qualified name of the aspect or class to return.
+    ///
+    /// - Returns: The OdmaClass object for the class or aspect identified by the given qualified name.
+    /// - Throws: `OdmaError.objectNotFound` if no class or aspect with the given qualified name exists or the current account has no access.
+    func getType(
+        of classOrAspectName: OdmaQName
+    ) throws -> OdmaClass
 
     /// Performs a search operation against a repository and returns the result.
     ///

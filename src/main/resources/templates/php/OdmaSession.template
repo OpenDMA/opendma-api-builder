@@ -45,6 +45,17 @@ interface OdmaSession
      * @throws OdmaObjectNotFoundException If no object with this ID exists or the account has no access
      */
     public function getObject(OdmaId $repositoryId, OdmaId $objectId, ?array $propertyNames): OdmaObject;
+    
+    /**
+     * Returns the OdmaClass object for the class or aspect identified by the given qualified name.
+     * 
+     * @param OdmaQName $classOrAspectName the qualified name of the aspect or class to return
+     * 
+     * @return the OdmaClass object for the class or aspect identified by the given qualified name
+     * 
+     * @throws OdmaObjectNotFoundException if no class or aspect with the given qualified name exists or the current account has no access
+     */
+    public function getType(OdmaQName $classOrAspectName): OdmaClass;
 
     /**
      * Performs a search operation against a repository and returns the result.

@@ -32,7 +32,7 @@ class OdmaSession {
      * @abstract
      * @param {OdmaId} repositoryId - The id of the repository to return
      * @returns {OdmaRepository} The OdmaRepository object for the given repository id
-     * @throws {OdmaObjectNotFoundException} If a repository with the given id does not exist or the current account has no access
+     * @throws {OdmaObjectNotFoundError} If a repository with the given id does not exist or the current account has no access
      */
     getRepository(repositoryId) {
         throw new Error("Method 'getRepository()' must be implemented.");
@@ -46,10 +46,23 @@ class OdmaSession {
      * @param {OdmaId} objectId - The id of the object to return
      * @param {OdmaQName[] | null} propertyNames - Array of qualified property names to retrieve from the server or null to retrieve all
      * @returns {OdmaObject} The object of the given class identified by the given ID in the given repository
-     * @throws {OdmaObjectNotFoundException} If no object with this ID exists or the account has no access
+     * @throws {OdmaObjectNotFoundError} If no object with this ID exists or the account has no access
      */
     getObject(repositoryId, objectId, propertyNames) {
         throw new Error("Method 'getObject()' must be implemented.");
+    }
+    
+    /**
+     * Returns the OdmaClass object for the class or aspect identified
+     * by the given qualified name.
+     *
+     * @abstract
+     * @param {OdmaQName} classOrAspectName - The qualified name of the aspect or class to return
+     * @returns {OdmaClass} The class or aspect identified by the given qualified name
+     * @throws {OdmaObjectNotFoundException} If no class or aspect with the given qualified name exists or the current account has no access
+     */
+    getType(classOrAspectName) {
+        throw new Error("Method 'getType()' must be implemented.");
     }
 
     /**
