@@ -1,6 +1,18 @@
 #ifndef _OdmaSession_h_
 #define _OdmaSession_h_
 
+
+/**
+ * @brief qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1
+ */
+OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION("opendma", "ftse");
+
+/**
+ * @brief qualified name of the OpenDMA Object Search Expression as defined in Section III.2
+ */
+OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION("opendma", "ose");
+
+
 /**
  * A session (connection) with a specific OpenDMA domain.<br/>
  * This interface has been designed with the JDBC <code>Connection</code> interface in mind and

@@ -1,5 +1,15 @@
 package opendma
 
+var (
+
+    // qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1
+    QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = &OdmaQName{namespace: "opendma", name: "ftse"}
+
+    // qualified name of the OpenDMA Object Search Expression as defined in Section III.2
+    QUERY_OBJECT_SEARCH_EXPRESSION = &OdmaQName{namespace: "opendma", name: "ose"}
+
+)
+
 // OdmaSession is the context through which objects can be retrieved from a specific OpenDMA domain.
 // It is typically established for a defined account with an instance of a document management system.
 type OdmaSession interface {

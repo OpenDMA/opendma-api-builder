@@ -1,5 +1,13 @@
 use crate::{ OdmaId, OdmaObject, OdmaQName, OdmaRepository, OdmaSearchResult, OdmaError };
 
+
+/// qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1
+pub static QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION: Lazy<OdmaQName> = Lazy::new(|| { OdmaQName::try_new("opendma", "ftse").expect("valid static name") } );
+
+/// qualified name of the OpenDMA Object Search Expression as defined in Section III.2
+pub static QUERY_OBJECT_SEARCH_EXPRESSION: Lazy<OdmaQName> = Lazy::new(|| { OdmaQName::try_new("opendma", "ose").expect("valid static name") } );
+
+
 /// A session is the context through which objects can be retrieved from a specific OpenDMA domain.
 /// It is typically established for a defined account with an instance of a document management system.
 pub trait OdmaSession {

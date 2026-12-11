@@ -154,6 +154,8 @@ public class PythonApiWriter extends AbstractApiWriter
     protected void createSessionManagementFiles(ApiDescription apiDescription) throws IOException
     {
         copyClassToApiInterfaces("OdmaSession");
+        classesImportFromInterfaces.add("QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION");
+        classesImportFromInterfaces.add("QUERY_OBJECT_SEARCH_EXPRESSION");
     }
 
     //-------------------------------------------------------------------------

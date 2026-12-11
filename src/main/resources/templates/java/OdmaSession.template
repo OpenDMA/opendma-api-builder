@@ -10,7 +10,13 @@ import org.opendma.exceptions.OdmaQuerySyntaxException;
  * It is typically established for a defined account with an instance of a document management system.
  */
 public interface OdmaSession {
-    
+
+    /** qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1 */
+    public static final OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
+
+    /** qualified name of the OpenDMA Object Search Expression as defined in Section III.2 */
+    public static final OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+
     /**
      * Returns a list of repository <code>{@link OdmaId}</code>s the account has access to.
      * 

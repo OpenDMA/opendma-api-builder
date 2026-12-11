@@ -1,5 +1,15 @@
 import Foundation
 
+public enum OdmaQueryLanguage {
+
+    /// qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1
+    public static let FullTextSearchExpression = try! OdmaQName(namespace: "opendma", name: "ftse")
+
+    /// qualified name of the OpenDMA Object Search Expression as defined in Section III.2
+    public static let ObjectSearchExpression = try! OdmaQName(namespace: "opendma", name: "ose")
+
+}
+
 /// A session is the context through which objects can be retrieved from a specific OpenDMA domain.
 /// It is typically established for a defined account with an instance of a document management system.
 protocol OdmaSession {

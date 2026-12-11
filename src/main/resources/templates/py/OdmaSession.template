@@ -1,4 +1,10 @@
 
+# qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1
+QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = OdmaQName("opendma", "ftse")
+
+# qualified name of the OpenDMA Object Search Expression as defined in Section III.2
+QUERY_OBJECT_SEARCH_EXPRESSION = OdmaQName("opendma", "ose")
+
 class OdmaSession(ABC):
     """
     A session is the context through which objects can be retrieved from a specific OpenDMA domain.

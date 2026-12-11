@@ -19,7 +19,13 @@ import org.opendma.exceptions.OdmaSearchException;
  */
 public interface OdmaSession
 {
-    
+
+    /** qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1 */
+    public static final OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
+
+    /** qualified name of the OpenDMA Object Search Expression as defined in Section III.2 */
+    public static final OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+
     /**
      * Returns the <code>{@link OdmaId}</code>s of the repositories the user has access to.
      * 

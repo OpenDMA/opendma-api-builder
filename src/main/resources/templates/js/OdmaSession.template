@@ -4,6 +4,12 @@
  */
 class OdmaSession {
 
+    /** qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1 */
+    QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
+
+    /** qualified name of the OpenDMA Object Search Expression as defined in Section III.2 */
+    QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+
     constructor() {
         if (new.target === OdmaSession) {
             throw new Error("OdmaSession is an abstract class and cannot be instantiated directly.");
