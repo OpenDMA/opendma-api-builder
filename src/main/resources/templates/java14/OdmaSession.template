@@ -65,6 +65,25 @@ public interface OdmaSession
     public OdmaObject getObject(OdmaId repositoryId, OdmaId objectId, OdmaQName[] propertyNames) throws OdmaObjectNotFoundException, OdmaAccessDeniedException;
     
     /**
+     * Returns the object identified by the given path in the given repository.
+     * 
+     * @param repositoryId
+     *            the id of the repository to retrieve the object from
+     * 
+     * @param path
+     *            the path to the object to return
+     * 
+     * @param propertyNames
+     *            array of qualified property names to retrieve from the server or <code>null</code> to retrieve all
+     * 
+     * @return the object identified by the given ID in the given repository.
+     * 
+     * @throws OdmaAccessDeniedException if the current user does not have access to the given object
+     * @throws OdmaObjectNotFoundException if such an object does not exist
+     */
+    public OdmaObject getObjectByPath(OdmaId repositoryId, String path, OdmaQName[] propertyNames) throws OdmaObjectNotFoundException, OdmaAccessDeniedException;
+    
+    /**
      * Returns the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name.
      * 
      * @param classOrAspectName the qualified name of the aspect or class to return

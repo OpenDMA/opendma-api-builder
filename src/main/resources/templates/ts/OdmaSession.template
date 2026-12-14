@@ -48,6 +48,21 @@ export interface OdmaSession {
   ): OdmaObject;
 
   /**
+   * Returns the object identified by the given path in the given repository.
+   *
+   * @param repositoryId - The id of the repository to retrieve the object from
+   * @param path - The path of the object to return
+   * @param propertyNames - Array of qualified property names to retrieve from the server or null to retrieve all
+   * @returns The object identified by the given path in the given repository
+   * @throws OdmaObjectNotFoundError if no object with this path exists or the account has no access
+   */
+  getObjectByPath(
+    repositoryId: OdmaId,
+    path: string,
+    propertyNames: OdmaQName[] | null
+  ): OdmaObject;
+
+  /**
    * Returns the OdmaClass object for the class or aspect identified
    * by the given qualified name.
    *

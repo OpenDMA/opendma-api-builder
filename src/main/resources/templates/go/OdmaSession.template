@@ -46,6 +46,20 @@ type OdmaSession interface {
     //   OdmaObjectNotFoundError if no object with this ID exists or the account has no access.
     GetObject(repositoryId OdmaId, objectId OdmaId, propertyNames []OdmaQName) (OdmaObject, error)
 
+    // GetObjectByPath returns the object identified by the given path in the given repository.
+    //
+    // Parameters:
+    //   repositoryId   - The id of the repository to retrieve the object from.
+    //   path           - The path to the object to return.
+    //   propertyNames  - Slice of qualified property names to retrieve from the server, or nil to retrieve all.
+    //
+    // Returns:
+    //   The object identified by the given path in the given repository.
+    //
+    // Errors:
+    //   OdmaObjectNotFoundError if no object with this path exists or the account has no access.
+    GetObjectByPth(repositoryId OdmaId, path string, propertyNames []OdmaQName) (OdmaObject, error)
+
     // GetType returns the OdmaClass object for the class or aspect identified by the given qualified name.
     //
     // Parameters:
