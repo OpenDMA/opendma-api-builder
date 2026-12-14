@@ -32,7 +32,7 @@ type OdmaSession interface {
     //   OdmaObjectNotFoundError if a repository with the given id does not exist or the current account has no access.
     GetRepository(repositoryId OdmaId) (OdmaRepository, error)
 
-    // GetObject returns the object of the given class identified by the given ID in the given repository.
+    // GetObject returns the object identified by the given ID in the given repository.
     //
     // Parameters:
     //   repositoryId   - The id of the repository to retrieve the object from.
@@ -40,7 +40,7 @@ type OdmaSession interface {
     //   propertyNames  - Slice of qualified property names to retrieve from the server, or nil to retrieve all.
     //
     // Returns:
-    //   The object of the given class identified by the given ID in the given repository.
+    //   The object identified by the given ID in the given repository.
     //
     // Errors:
     //   OdmaObjectNotFoundError if no object with this ID exists or the account has no access.

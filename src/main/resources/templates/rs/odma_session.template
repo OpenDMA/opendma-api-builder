@@ -31,7 +31,7 @@ pub trait OdmaSession {
     /// the current account has no access.
     fn get_repository(&self, repository_id: OdmaId) -> Result<OdmaRepository, OdmaError>;
 
-    /// Returns the object of the given class identified by the given ID in the given repository.
+    /// Returns the object identified by the given ID in the given repository.
     ///
     /// # Parameters
     /// - `repository_id`: The id of the repository to retrieve the object from.
@@ -40,7 +40,7 @@ pub trait OdmaSession {
     ///   or `None` to retrieve all.
     ///
     /// # Returns
-    /// The object of the given class identified by the given ID in the given repository.
+    /// The object identified by the given ID in the given repository.
     ///
     /// # Errors
     /// Returns `OdmaError::ObjectNotFound` if no object with this ID exists or the account has no access.

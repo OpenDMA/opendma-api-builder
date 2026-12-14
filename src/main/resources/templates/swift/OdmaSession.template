@@ -26,14 +26,14 @@ protocol OdmaSession {
     /// - Throws: `OdmaError.objectNotFound` if a repository with the given id does not exist or the current account has no access.
     func getRepository(_ repositoryId: OdmaId) throws -> OdmaRepository
 
-    /// Returns the object of the given class identified by the given ID in the given repository.
+    /// Returns the object identified by the given ID in the given repository.
     ///
     /// - Parameters:
     ///   - repositoryId: The id of the repository to retrieve the object from.
     ///   - objectId: The id of the object to return.
     ///   - propertyNames: Array of qualified property names to retrieve from the server, or `nil` to retrieve all.
     ///
-    /// - Returns: The object of the given class identified by the given ID in the given repository.
+    /// - Returns: The object identified by the given ID in the given repository.
     /// - Throws: `OdmaError.objectNotFound` if no object with this ID exists or the account has no access.
     func getObject(
         from repositoryId: OdmaId,

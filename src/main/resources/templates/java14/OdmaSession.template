@@ -46,7 +46,7 @@ public interface OdmaSession
     public OdmaRepository getRepository(OdmaId repositoryId) throws OdmaObjectNotFoundException, OdmaAccessDeniedException;
     
     /**
-     * Returns the object of the given class identified by the given ID in the given repository.
+     * Returns the object identified by the given ID in the given repository.
      * 
      * @param repositoryId
      *            the id of the repository to retrieve the object from
@@ -54,18 +54,15 @@ public interface OdmaSession
      * @param objectId
      *            the id of the object to return
      * 
-     * @param className
-     *            the name of the closest class in the class hierarchy that is retrievable
-     * 
      * @param propertyNames
      *            array of qualified property names to retrieve from the server or <code>null</code> to retrieve all
      * 
-     * @return the object of the given class identified by the given ID in the given repository.
+     * @return the object identified by the given ID in the given repository.
      * 
      * @throws OdmaAccessDeniedException if the current user does not have access to the given object
      * @throws OdmaObjectNotFoundException if such an object does not exist
      */
-    public OdmaObject getObject(OdmaId repositoryId, OdmaId objectId, OdmaQName className, OdmaQName[] propertyNames) throws OdmaObjectNotFoundException, OdmaAccessDeniedException;
+    public OdmaObject getObject(OdmaId repositoryId, OdmaId objectId, OdmaQName[] propertyNames) throws OdmaObjectNotFoundException, OdmaAccessDeniedException;
     
     /**
      * Returns the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name.

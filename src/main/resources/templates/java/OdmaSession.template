@@ -36,7 +36,7 @@ public interface OdmaSession {
     OdmaRepository getRepository(OdmaId repositoryId) throws OdmaObjectNotFoundException;
     
     /**
-     * Returns the object of the given class identified by the given ID in the given repository.
+     * Returns the object identified by the given ID in the given repository.
      * 
      * @param repositoryId
      *            the id of the repository to retrieve the object from
@@ -47,7 +47,7 @@ public interface OdmaSession {
      * @param propertyNames
      *            array of qualified property names to retrieve from the server or <code>null</code> to retrieve all
      * 
-     * @return the object of the given class identified by the given ID in the given repository.
+     * @return the object identified by the given ID in the given repository.
      * 
      * @throws OdmaObjectNotFoundException if no object with this ID exists or the account has no access
      */

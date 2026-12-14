@@ -40,13 +40,13 @@ class OdmaSession(ABC):
         property_names: Optional[list[OdmaQName]]
     ) -> "OdmaObject":
         """
-        Returns the object of the given class identified by the given ID in the given repository.
+        Returns the object identified by the given ID in the given repository.
 
         :param repository_id: The id of the repository to retrieve the object from
         :param object_id: The id of the object to return
         :param property_names: Array of qualified property names to retrieve from the server
                                or None to retrieve all
-        :return: The object of the given class identified by the given ID in the given repository
+        :return: The object identified by the given ID in the given repository
         :raises OdmaObjectNotFoundException: If no object with this ID exists or the account has no access
         """
         pass
