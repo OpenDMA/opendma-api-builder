@@ -4,12 +4,7 @@ using System.Text;
 
 namespace OpenDMA.Api
 {
-
-    /// <summary>
-    /// A session is the context through which objects can be retrieved from a specific OpenDMA domain.
-    /// It is typically established for a defined account with an instance of a document management system.
-    /// </summary>
-    public interface IOdmaSession
+    public static class OdmaQueryLanguages
     {
 
         /// <summary>qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1</summary>
@@ -17,6 +12,15 @@ namespace OpenDMA.Api
 
         /// <summary>qualified name of the OpenDMA Object Search Expression as defined in Section III.2</summary>
         public static readonly OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+
+    }
+
+    /// <summary>
+    /// A session is the context through which objects can be retrieved from a specific OpenDMA domain.
+    /// It is typically established for a defined account with an instance of a document management system.
+    /// </summary>
+    public interface IOdmaSession
+    {
 
         /// <summary>
         /// Returns a list of repository <see cref="OdmaId"/>s the account has access to.
