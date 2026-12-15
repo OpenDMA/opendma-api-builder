@@ -74,6 +74,7 @@ pub trait OdmaSession {
     /// Returns the OdmaClass object for the class or aspect identified by the given qualified name.
     ///
     /// # Parameters
+    /// - `repository_id`: The id of the repository to retrieve the object from.
     /// - `classOrAspectName`: The qualified name of the aspect or class to return.
     ///
     /// # Returns
@@ -83,6 +84,7 @@ pub trait OdmaSession {
     /// Returns `OdmaError::ObjectNotFound` if no class or aspect with the given qualified name exists or the current account has no access.
     fn get_type(
         &self,
+        repository_id: OdmaId,
         classOrAspectName: OdmaQName,
     ) -> Result<OdmaClass, OdmaError>;
 

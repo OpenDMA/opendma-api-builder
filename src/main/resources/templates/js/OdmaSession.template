@@ -71,11 +71,12 @@ class OdmaSession {
      * by the given qualified name.
      *
      * @abstract
+     * @param {OdmaId} repositoryId - The id of the repository to retrieve the object from
      * @param {OdmaQName} classOrAspectName - The qualified name of the aspect or class to return
      * @returns {OdmaClass} The class or aspect identified by the given qualified name
      * @throws {OdmaObjectNotFoundException} If no class or aspect with the given qualified name exists or the current account has no access
      */
-    getType(classOrAspectName) {
+    getType(repositoryId, classOrAspectName) {
         throw new Error("Method 'getType()' must be implemented.");
     }
 

@@ -59,10 +59,11 @@ namespace OpenDMA.Api
         /// <summary>
         /// Returns the OdmaClass object for the class or aspect identified by the given qualified name.
         /// </summary>
+        /// <param name="repositoryId">The id of the repository to retrieve the object from.</param>
         /// <param name="classOrAspectName">The qualified name of the aspect or class to return.</param>
         /// <returns>The OdmaClass object for the class or aspect identified by the given qualified name.</returns>
         /// <exception cref="OdmaObjectNotFoundException">If no class or aspect with the given qualified name exists or the current account has no access.</exception>
-        IOdmaClass GetType(OdmaQName classOrAspectName);
+        IOdmaClass GetType(OdmaId repositoryId, OdmaQName classOrAspectName);
 
         /// <summary>
         /// Performs a search operation against a repository and returns the result.

@@ -63,6 +63,7 @@ type OdmaSession interface {
     // GetType returns the OdmaClass object for the class or aspect identified by the given qualified name.
     //
     // Parameters:
+    //   repositoryId   - The id of the repository to retrieve the object from.
     //   classOrAspectName - The qualified name of the aspect or class to return.
     //
     // Returns:
@@ -70,7 +71,7 @@ type OdmaSession interface {
     //
     // Errors:
     //   OdmaObjectNotFoundError if no class or aspect with the given qualified name exists or the current account has no access.
-    GetType(classOrAspectName OdmaQName) (OdmaClass, error)
+    GetType(repositoryId OdmaId, classOrAspectName OdmaQName) (OdmaClass, error)
 
     // Search performs a search operation against a repository and returns the result.
     //

@@ -62,13 +62,14 @@ interface OdmaSession
     /**
      * Returns the OdmaClass object for the class or aspect identified by the given qualified name.
      * 
+     * @param OdmaId $repositoryId The id of the repository to retrieve the object from
      * @param OdmaQName $classOrAspectName the qualified name of the aspect or class to return
      * 
      * @return the OdmaClass object for the class or aspect identified by the given qualified name
      * 
      * @throws OdmaObjectNotFoundException if no class or aspect with the given qualified name exists or the current account has no access
      */
-    public function getType(OdmaQName $classOrAspectName): OdmaClass;
+    public function getType(OdmaId $repositoryId, OdmaQName $classOrAspectName): OdmaClass;
 
     /**
      * Performs a search operation against a repository and returns the result.

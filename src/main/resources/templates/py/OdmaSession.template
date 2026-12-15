@@ -73,12 +73,15 @@ class OdmaSession(ABC):
     @abstractmethod
     def get_type(
         self,
+        repository_id: OdmaId,
         classOrAspectName: OdmaQName
     ) -> "OdmaClass":
         """
         Returns the OdmaClass object for the class or aspect identified by the given qualified name.
 
+        :param repository_id: The id of the repository to retrieve the object from
         :param classOrAspectName: The qualified name of the aspect or class to return
+
         :return: The OdmaClass object for the class or aspect identified by the given qualified name
         :raises OdmaObjectNotFoundException: If no class or aspect with the given qualified name exists or the current account has no access
         """
