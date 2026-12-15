@@ -648,7 +648,7 @@
                   apiName="RepositoryId"
                   readOnly="true"
                   required="true"
-                  dataType="string"
+                  dataType="id"
                   multiValue="false"
                   hidden="false"
                   system="true">
