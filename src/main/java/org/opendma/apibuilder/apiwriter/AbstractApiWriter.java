@@ -80,7 +80,7 @@ public abstract class AbstractApiWriter implements OdmaApiWriter
             throw new ApiCreationException("REFERENCE data type is not scalar");
         }
         String key = scalarTypeDescription.getName()+"."+(multiValue?"multi":"single");
-        String nullabilitySuffix = notNull ? ".notNull" : ".nullable";
+        String nullabilitySuffix = (notNull || multiValue) ? ".notNull" : ".nullable"; // multiValue are never null, but can be empty
         String value = scalarDataTypes.getProperty(key+nullabilitySuffix) != null ? scalarDataTypes.getProperty(key+nullabilitySuffix) : scalarDataTypes.getProperty(key);
         if(value == null || value.length() == 0)
         {
