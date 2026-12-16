@@ -11,6 +11,7 @@ import org.opendma.api.OdmaClass;
 import org.opendma.api.OdmaCommonNames;
 import org.opendma.api.OdmaGuid;
 import org.opendma.api.OdmaId;
+import org.opendma.api.OdmaLegalHold;
 import org.opendma.api.OdmaObject;
 import org.opendma.api.OdmaProperty;
 import org.opendma.api.OdmaPropertyInfo;
@@ -155,7 +156,8 @@ public class OdmaStaticClassHierarchy {
     }
 
     protected void buildRepositoryObject(String name, String displayName, OdmaId repositoryObjectId) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
-        OdmaStaticSystemRepository repo = new OdmaStaticSystemRepository(repositoryObjectProperties, name, displayName, repositoryId, repositoryObjectId, getClassInfo(OdmaCommonNames.CLASS_OBJECT), rootAspects);
+        Iterable<OdmaLegalHold> allLegalHolds = new ArrayList<OdmaLegalHold>(0);
+        OdmaStaticSystemRepository repo = new OdmaStaticSystemRepository(repositoryObjectProperties, name, displayName, repositoryId, repositoryObjectId, getClassInfo(OdmaCommonNames.CLASS_OBJECT), rootAspects, allLegalHolds);
         repo.patchClass(getClassInfo(OdmaCommonNames.CLASS_REPOSITORY));
         repositoryObject = repo;
         setRepositoryObject();
