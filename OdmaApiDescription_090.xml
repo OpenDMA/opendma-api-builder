@@ -172,7 +172,7 @@
                   referenceNamespace="opendma"
                   referenceName="Class">
             <Abstract>Super class of this class or aspect.</Abstract>
-            <Description>OpenDMA guarantees this relationship to be loop-free. You can use it to explore the class hierarchy starting from the class described by this object. All opendma:PropertyInfo objects contained in the opendma:Properties set of the super class are also part of the opendma:Properties set of this class.</Description>
+            <Description>OpenDMA guarantees this relationship to be loop-free. You can use it to explore the class hierarchy starting from the class described by this object. All effective properties of the superclass are inherited, except those replaced by valid reference-property overrides declared by this class or aspect.</Description>
         </Property>
 
         <Property namespace="opendma"
@@ -187,7 +187,7 @@
                   referenceNamespace="opendma"
                   referenceName="Class">
             <Abstract>List of aspects that are included in this class</Abstract>
-            <Description>If this object describes an Aspect, i.e. the opendma:Aspect property is true, it cannot have any Aspects itself. For classes, this set contains all elements of the opendma:Aspects set of the super class. All opendma:PropertyInfo objects contained in the opendma:Properties set of any of the opendma:Class objects in this set are also part of the opendma:Properties set of this class.</Description>
+            <Description>Set of valid aspect objects whose effective properties contribute to the effective properties of this class. If this object describes an aspect, this set must be empty. Properties contributed by aspects included in a superclass are inherited through that superclass's effective properties; those aspects do not need to be repeated in this set.</Description>
         </Property>
 
         <Property namespace="opendma"
@@ -202,7 +202,7 @@
                   referenceNamespace="opendma"
                   referenceName="PropertyInfo">
             <Abstract>List of properties declared by this class</Abstract>
-            <Description>Set of opendma:PropertyInfo objects describing properties newly introduced by this level in the class hierarchy. All elements of this set are also contained in the opendma:Properties set. Properties cannot be overwritten, i.e. the qualified nyme of any property described by an opendma:PropertyInfo object in this set cannot be used in the opendma:Properties sets of the super class or any Aspect.</Description>
+            <Description>Set of opendma:PropertyInfo objects describing properties declared directly by this class or aspect, including new properties and overrides of inherited reference properties. All elements of this set are also contained in opendma:Properties. An override must have the same qualified name, Reference data type, and cardinality as the inherited property. Its opendma:ReferenceClass must be the same as, extend, or be extended by the inherited property's opendma:ReferenceClass. DisplayName, Required, ReadOnly, Hidden, System, and Choices may differ. Non-reference properties cannot be overridden. Qualified names must remain unique in the effective properties set.</Description>
         </Property>
 
         <Property namespace="opendma"
@@ -217,7 +217,7 @@
                   referenceNamespace="opendma"
                   referenceName="PropertyInfo">
             <Abstract>List of effective properties</Abstract>
-            <Description>Set of opendma:PropertyInfo objects describing all properties of an object of this class. This set combines the opendma:DeclaredProperties set with the opendma:Properties of the super class as well as the opendma:Properties sets of all aspect objects listed in opendma:Aspects. Properties cannot be overwritten, i.e. the qualified nyme of any property described by an opendma:PropertyInfo object in the opendma:DeclaredProperties set cannot be used in the opendma:Properties sets of the super class or any Aspect.</Description>
+            <Description>Derived, read-only set of opendma:PropertyInfo objects describing the effective properties of this class or aspect. It combines opendma:DeclaredProperties, the effective properties of opendma:SuperClass except those replaced by valid overrides in opendma:DeclaredProperties, and the effective properties of all aspects listed in opendma:IncludedAspects. Overrides are permitted only for reference properties with the same qualified name and cardinality, and with an unchanged, narrowed, or widened opendma:ReferenceClass as defined by the extension relationship. Each qualified property name occurs only once in this set.</Description>
         </Property>
 
         <Property namespace="opendma"
@@ -304,7 +304,7 @@
                   referenceNamespace="opendma"
                   referenceName="Class">
             <Abstract>List of classes or aspects that extend this class</Abstract>
-            <Description>The value of the `opendma:SubClasses` property is exactly the set of valid class objects whose `opendma:SuperClass` property contains a reference to this class info object</Description>
+            <Description>The value of the `opendma:SubClasses` property is exactly the set of valid class objects or valid aspect objects whose `opendma:SuperClass` property contains a reference to this class info object</Description>
         </Property>
 
         <ApiHelper apiName="getQName">
@@ -382,7 +382,7 @@
                   system="true"
                   referenceNamespace="opendma"
                   referenceName="Class">
-            <Abstract>The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (8), null otherwise </Abstract>
+            <Abstract>The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise </Abstract>
         </Property>
 
         <Property namespace="opendma"
@@ -1166,8 +1166,8 @@
                   system="true"
                   referenceNamespace="opendma"
                   referenceName="Folder">
-            <Abstract>the set of Folder objects that contain this folder in their opendma:Parent property</Abstract>
-            <Description>Using this property for a tree walk is safe. A folder is guaranteed to be loop free. It is neither defined if this set of objects is also part of the opendma:Containees property nor if there are corresponding association objects in opendma:Associations for each folder in this set.</Description>
+            <Abstract>Set of folders considered subfolders of this folder</Abstract>
+            <Description>Folders whose opendma:Parent references this folder should appear in this set. It may also contain folders with a different opendma:Parent to represent secondary or alternative parent relationships. The graph formed by all opendma:SubFolders references must be acyclic: no folder may be reachable from itself by following these references. A traversal may encounter the same folder through multiple paths. It is undefined whether these folders also appear in opendma:Containees or have corresponding association objects in opendma:Associations.</Description>
         </Property>
 
     </Class>
