@@ -6,7 +6,7 @@ namespace OpenDMA\Api;
 const QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName('opendma', 'ftse');
 
 /** qualified name of the OpenDMA Object Search Expression as defined in Section III.2 */
-const QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName('opendma', 'ose');
+const QUERY_LANG_OBJECT_SEARCH_EXPRESSION = new OdmaQName('opendma', 'ose');
 
 /**
  * A session is the context through which objects can be retrieved from a specific OpenDMA domain.

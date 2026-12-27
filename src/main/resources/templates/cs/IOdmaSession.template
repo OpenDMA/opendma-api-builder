@@ -11,7 +11,7 @@ namespace OpenDMA.Api
         public static readonly OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
 
         /// <summary>qualified name of the OpenDMA Object Search Expression as defined in Section III.2</summary>
-        public static readonly OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+        public static readonly OdmaQName QUERY_LANG_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
 
     }
 

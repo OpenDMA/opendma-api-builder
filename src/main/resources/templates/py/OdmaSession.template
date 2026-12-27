@@ -3,7 +3,7 @@
 QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = OdmaQName("opendma", "ftse")
 
 # qualified name of the OpenDMA Object Search Expression as defined in Section III.2
-QUERY_OBJECT_SEARCH_EXPRESSION = OdmaQName("opendma", "ose")
+QUERY_LANG_OBJECT_SEARCH_EXPRESSION = OdmaQName("opendma", "ose")
 
 class OdmaSession(ABC):
     """

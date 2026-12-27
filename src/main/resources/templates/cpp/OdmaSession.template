@@ -10,7 +10,7 @@ OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION("opendma", "ftse");
 /**
  * @brief qualified name of the OpenDMA Object Search Expression as defined in Section III.2
  */
-OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION("opendma", "ose");
+OdmaQName QUERY_LANG_OBJECT_SEARCH_EXPRESSION("opendma", "ose");
 
 
 /**
