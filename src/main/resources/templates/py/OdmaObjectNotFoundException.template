@@ -19,19 +19,3 @@ class OdmaObjectNotFoundException(OdmaException):
             else:
                 message = f"Object `{objectId}` not found in repository `{repositoryId}`" if repositoryId else "Object not found: `{objectId}`"
         super().__init__(message)
-
-    def get_repository_id(self):
-        """
-        Retrieve the unique identifier of the repository.
-        
-        :return: The ID of the repository.
-        """
-        return self._repositoryId
-
-    def get_object_id(self):
-        """
-        Retrieve the unique identifier of the object that was not found or None, if the repository does not exist.
-        
-        :return: The ID of the object that was not found or None, if the repository does not exist.
-        """
-        return self._objectId

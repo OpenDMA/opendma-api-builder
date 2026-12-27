@@ -14,26 +14,6 @@ class OdmaObjectNotFoundError extends OdmaError {
      */
     constructor(repositoryId, objectId, message = null) {
         super(message || (objectId ? "Object `${objectId}` not found in repository `${repositoryId}`" : "Repository not found: `${repositoryId}`"));
-        this.repositoryId = repositoryId;
-        this.objectId = objectId;
-    }
-
-    /**
-     * Get the unique identifier of the repository.
-     * 
-     * @return {OdmaId} The ID of the repository.
-     */
-    getRepositoryId() {
-        return this.repositoryId;
-    }
-
-    /**
-     * Get the unique identifier of the object that was not found or null, if the repository does not exist.
-     * 
-     * @return {OdmaId} The ID of the object that was not found or null, if the repository does not exist.
-     */
-    getObjectId() {
-        return this.objectId;
     }
 
 }

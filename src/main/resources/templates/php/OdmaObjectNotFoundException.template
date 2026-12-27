@@ -11,11 +11,6 @@ class OdmaObjectNotFoundException extends OdmaException
 {
 
     /**
-     * @var OdmaGuid|null The unique identifier of the object that was not found.
-     */
-    private $objectGuid;
-
-    /**
      * OdmaObjectNotFoundException constructor.
      *
      * @param string|null $message The custom error message (optional).
@@ -26,34 +21,12 @@ class OdmaObjectNotFoundException extends OdmaException
      */
     public function __construct(?string $message = null, ?OdmaId $repositoryId = null, ?OdmaId $objectId = null, $code = 0, Exception $previous = null)
     {
-        $this->repositoryId = $repositoryId;
-        $this->objectId = $objectId;
         
         if ($message === null) {
             $message = $objectId ? "Object `".$objectId."` not found in repository `".$repositoryId."`" : "Repository not found: `".$repositoryId."`";
         }
         
         parent::__construct($message, $code, $previous);
-    }
-
-    /**
-     * Get the unique identifier of the repository.
-     *
-     * @return OdmaId|null
-     */
-    public function getRepositoryId()
-    {
-        return $this->repositoryId;
-    }
-
-    /**
-     * Get the unique identifier of the object that was not found, or null if the repository does not exist.
-     *
-     * @return OdmaId|null
-     */
-    public function getObjectId()
-    {
-        return $this->objectId;
     }
 
 }

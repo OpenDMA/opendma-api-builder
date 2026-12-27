@@ -8,10 +8,6 @@ import { OdmaId } from './OdmaId';
  */
 export class OdmaObjectNotFoundError extends OdmaError {
 
-    private readonly repositoryId: OdmaId;
-
-    private readonly objectId: OdmaId;
-
     /**
      * Create a new OdmaObjectNotFoundError.
      * 
@@ -21,26 +17,6 @@ export class OdmaObjectNotFoundError extends OdmaError {
      */
     constructor(repositoryId: OdmaId, objectId: OdmaId, message: string | null = null) {
         super(message || (objectId ? "Object `${objectId}` not found in repository `${repositoryId}`" : "Repository not found: `${repositoryId}`"));
-        this.repositoryId = repositoryId;
-        this.objectId = objectId;
-    }
-
-    /**
-     * Get the unique identifier of the repository.
-     * 
-     * @returns The ID of the repository.
-     */
-    getRepositoryId(): OdmaId {
-        return this.repositoryId;
-    }
-
-    /**
-     * Get the unique identifier of the object that was not found or null, if the repository does not exist.
-     * 
-     * @returns The ID of the object that was not found or null, if the repository does not exist.
-     */
-    getObjectId(): OdmaId {
-        return this.objectId;
     }
 
 }

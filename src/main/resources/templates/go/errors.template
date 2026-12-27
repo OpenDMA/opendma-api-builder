@@ -13,12 +13,11 @@ var (
 
 // Returned when an OpenDMA implementation is unable to locate the requested object
 type OdmaObjectNotFoundError struct {
-    RepositoryGuid OdmaId
-    ObjectGuid OdmaId
+    Message string
 }
 
 func (e *OdmaObjectNotFoundError) Error() string {
-	return fmt.Sprintf("Object `%s` not found in repository `%s`", e.ObjectId.String(), e.RepositoryId.String())
+	return e.Message
 }
 
 // Returned when an OpenDMA implementation is unable to locate the requested property

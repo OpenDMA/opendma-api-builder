@@ -15,7 +15,7 @@ public:
      * @param repositoryId TBD.
      */
     explicit OdmaObjectNotFoundException(const OdmaId& repositoryId) noexcept
-        : OdmaException("Repository not found: "+repositoryId.toString()), repositoryId_(repositoryId) {}
+        : OdmaException("Repository not found: "+repositoryId.toString()) {}
 
     /**
      * @brief TBD.
@@ -23,36 +23,14 @@ public:
      * @param objectId TBD.
      */
     explicit OdmaObjectNotFoundException(const OdmaId& repositoryId, const OdmaId& objectId) noexcept
-        : OdmaException("Object `"+objectId.toString()+"` not found in repository `"+repositoryId.toString()+"`"), repositoryId_(repositoryGuid), objectId_(objectId) {}
+        : OdmaException("Object `"+objectId.toString()+"` not found in repository `"+repositoryId.toString()+"`") {}
 
     /**
      * @brief Constructs an OdmaObjectNotFoundException with a specific message and IDs.
      * @param message The message that describes the exception.
-     * @param repositoryId TBD.
-     * @param objectId TBD.
      */
-    OdmaObjectNotFoundException(const std::string& message, const OdmaId& repositoryId, const OdmaId& objectId) noexcept
-        : OdmaException(message), repositoryId_(repositoryGuid), objectId_(objectId) {}
-
-    /**
-     * @brief TBD.
-     * @return TBD.
-     */
-    OdmaGuid getRepositoryId() const noexcept {
-        return repositoryId_;
-    }
-
-    /**
-     * @brief TBD.
-     * @return TBD.
-     */
-    OdmaGuid getObjectId() const noexcept {
-        return objectId_;
-    }
-
-private:
-    OdmaId repositoryId_;
-    OdmaId objectId_;
+    OdmaObjectNotFoundException(const std::string& message) noexcept
+        : OdmaException(message) {}
 
 };
 
