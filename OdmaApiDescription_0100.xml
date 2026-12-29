@@ -1,0 +1,1837 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApiDescription>
+
+    <Version>0.10</Version>
+
+<!-- ========================================================================================== -->
+<!--                                                                                            -->
+<!--                                     S E C T I O N   I                                      -->
+<!--                               Object oriented OpenDMA model                                -->
+<!--                                                                                            -->
+<!-- ========================================================================================== -->
+
+    <ScalarTypes>
+
+        <ScalarType name="String" numericId="1" reference="false" />
+
+        <ScalarType name="Integer" numericId="2" reference="false" />
+
+        <ScalarType name="Short" numericId="3" reference="false" />
+
+        <ScalarType name="Long" numericId="4" reference="false" />
+
+        <ScalarType name="Float" numericId="5" reference="false" />
+
+        <ScalarType name="Double" numericId="6" reference="false" />
+
+        <ScalarType name="Boolean" numericId="7" reference="false" />
+
+        <ScalarType name="DateTime" numericId="8" reference="false" />
+
+        <ScalarType name="Binary" numericId="9" reference="false" />
+
+        <ScalarType name="Reference" numericId="10" reference="true" />
+
+        <ScalarType name="Content" numericId="11" reference="false" />
+
+        <InternalScalarType name="Id" numericId="100" reference="false" baseScalar="String" />
+
+        <InternalScalarType name="Guid" numericId="101" reference="false" baseScalar="String" />
+
+    </ScalarTypes>
+
+
+    <Class namespace="opendma" name="Object" apiName="OdmaObject" aspect="false" hidden="false" system="true">
+
+        <Description>Root of the class hierarchy. Every class in OpenDMA extends this class. All objects in OpenDMA have the properties defined for this class.</Description>
+
+        <Property namespace="opendma"
+                  name="Class"
+                  apiName="OdmaClass"
+                  readOnly="true"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>Reference to a valid class object describing this object</Abstract>
+            <Description>The opendma:Class describes the layout and features of this object. Here you can find a set of odma:PropertyInfo objects that describe all the properties with their qualified name, data type and cardinality. It also provides the text to be displayed to users to refer to these objects as well as flags indicating if these objects are system owner or should be hidden from end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Aspects"
+                  apiName="Aspects"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>References to valid aspect objects describing this object</Abstract>
+            <Description>The opendma:Aspects can augment the layout and features defined by opendma:Class for this object.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Id"
+                  apiName="Id"
+                  readOnly="true"
+                  required="true"
+                  dataType="id"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the unique object identifier</Abstract>
+            <Description>This identifier is unique within it's Repository and  must be immutable during the lifetime of this object. You can use it to refer to this object and retrieve it again at a later time.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Guid"
+                  apiName="Guid"
+                  readOnly="true"
+                  required="true"
+                  dataType="guid"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the global unique object identifier</Abstract>
+            <Description>A combination of the unique object identifier and the unique repository identifier. Use it to refer to this object across multiple repositories.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Repository"
+                  apiName="Repository"
+                  readOnly="true"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Repository">
+            <Abstract>the Repository this object belongs to</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Class" apiName="OdmaClass" extendsNamespace="opendma" extendsName="Object" aspect="false" hidden="false" system="true">
+
+        <Description>Describes Classes and Aspects in OpenDMA. Every object in OpenDMA has a reference to an instance of this class describing it.</Description>
+
+        <Property namespace="opendma"
+                  name="Name"
+                  apiName="Name"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the name part of the qualified name of the class described by this object</Abstract>
+            <Description>The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Namespace"
+                  apiName="Namespace"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the namespace part of the qualified name of the class described by this object</Abstract>
+            <Description>The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DisplayName"
+                  apiName="DisplayName"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Text shown to end users to refer to this class</Abstract>
+            <Description>The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="SuperClass"
+                  apiName="SuperClass"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>Super class of this class or aspect.</Abstract>
+            <Description>OpenDMA guarantees this relationship to be loop-free. You can use it to explore the class hierarchy starting from the class described by this object. All effective properties of the superclass are inherited, except those replaced by valid reference-property overrides declared by this class or aspect.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="IncludedAspects"
+                  apiName="IncludedAspects"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>List of aspects that are included in this class</Abstract>
+            <Description>Set of valid aspect objects whose effective properties contribute to the effective properties of this class. If this object describes an aspect, this set must be empty. Properties contributed by aspects included in a superclass are inherited through that superclass's effective properties; those aspects do not need to be repeated in this set.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DeclaredProperties"
+                  apiName="DeclaredProperties"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="PropertyInfo">
+            <Abstract>List of properties declared by this class</Abstract>
+            <Description>Set of opendma:PropertyInfo objects describing properties declared directly by this class or aspect, including new properties and overrides of inherited reference properties. All elements of this set are also contained in opendma:Properties. An override must have the same qualified name, Reference data type, and cardinality as the inherited property. Its opendma:ReferenceClass must be the same as, extend, or be extended by the inherited property's opendma:ReferenceClass. DisplayName, Required, ReadOnly, Hidden, System, and Choices may differ. Non-reference properties cannot be overridden. Qualified names must remain unique in the effective properties set.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Properties"
+                  apiName="Properties"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="PropertyInfo">
+            <Abstract>List of effective properties</Abstract>
+            <Description>Derived, read-only set of opendma:PropertyInfo objects describing the effective properties of this class or aspect. It combines opendma:DeclaredProperties, the effective properties of opendma:SuperClass except those replaced by valid overrides in opendma:DeclaredProperties, and the effective properties of all aspects listed in opendma:IncludedAspects. Overrides are permitted only for reference properties with the same qualified name and cardinality, and with an unchanged, narrowed, or widened opendma:ReferenceClass as defined by the extension relationship. Each qualified property name occurs only once in this set.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Aspect"
+                  apiName="Aspect"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this object represents an Aspect (true) or a Class (false)</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Hidden"
+                  apiName="Hidden"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this class should be hidden from end users and probably administrators</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="System"
+                  apiName="System"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if instances of this class are owned and managed by the system</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Retrievable"
+                  apiName="Retrievable"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if instances of this class can by retrieved by their Id</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Searchable"
+                  apiName="Searchable"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if instances of this class can be retrieved in a search</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="FullTextSearchable"
+                  apiName="FullTextSearchable"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if instances of this class can be retrieved in a full-text search expression (FTSE)</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="SubClasses"
+                  apiName="SubClasses"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>List of classes or aspects that extend this class</Abstract>
+            <Description>The value of the `opendma:SubClasses` property is exactly the set of valid class objects or valid aspect objects whose `opendma:SuperClass` property contains a reference to this class info object</Description>
+        </Property>
+
+        <ApiHelper apiName="getQName">
+            <Abstract>the qualified name of this class</Abstract>
+            <Description>A convenience shortcut to getting the name and namespace separately</Description>
+        </ApiHelper>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="PropertyInfo" apiName="OdmaPropertyInfo" extendsNamespace="opendma" extendsName="Object" aspect="false" hidden="false" system="true">
+
+        <Description>Describes a property in OpenmDMA. Every object in OpenDMA has a reference to an opendma:Class which has the opendma:Properties set of PropertyInfo objects. Each describes one of the properties on the object.</Description>
+
+        <Property namespace="opendma"
+                  name="Name"
+                  apiName="Name"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>The name part of the qualified name of this property</Abstract>
+            <Description>The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Namespace"
+                  apiName="Namespace"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>The namespace part of the qualified name of this property</Abstract>
+            <Description>The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DisplayName"
+                  apiName="DisplayName"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Text shown to end users to refer to this property</Abstract>
+            <Description>The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DataType"
+                  apiName="DataType"
+                  readOnly="false"
+                  required="true"
+                  dataType="integer"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Numeric data type ID</Abstract>
+            <Description>The data type of the property described by this object. See also the OdmaType enumeration for a mapping between the numeric type id and the type.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ReferenceClass"
+                  apiName="ReferenceClass"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise </Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="MultiValue"
+                  apiName="MultiValue"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this property has single or multi cardinality</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Required"
+                  apiName="Required"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if at least one value is required</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ReadOnly"
+                  apiName="ReadOnly"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this property can be updated</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Hidden"
+                  apiName="Hidden"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this class should be hidden from end users and probably administrators</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="System"
+                  apiName="System"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if instances of this property are owned and managed by the system</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Filterable"
+                  apiName="Filterable"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if this property can be part of a filter expression</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Choices"
+                  apiName="Choices"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="ChoiceValue">
+            <Abstract>List of opendma:ChoiceValue instances each describing one valid value for this property</Abstract>
+            <Description>OpenDMA can restrict values of a property to a predefined set of valid values. In this case, this set is not empty and each opendma:ChoiceValue describes one valid option. If this set is empty, any value is allowed.</Description>
+        </Property>
+
+        <ApiHelper apiName="getQName">
+            <Abstract>the qualified name of this class</Abstract>
+            <Description>A convenience shortcut to getting the name and namespace separately</Description>
+        </ApiHelper>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="ChoiceValue" apiName="OdmaChoiceValue" extendsNamespace="opendma" extendsName="Object" aspect="false" hidden="false" system="true">
+
+        <Description>Describes a possible value of a property</Description>
+
+        <Property namespace="opendma"
+                  name="DisplayName"
+                  apiName="DisplayName"
+                  readOnly="false"
+                  required="true"
+                  dataType="String"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Text shown to end users to refer to this possible value option</Abstract>
+            <Description>This DisplayName indirections allows Administrators to define friendly descriptions for end users while storing internal numbers or abbreviation in the system</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="StringValue"
+                  apiName="StringValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="String"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the String value of this choice or null, if the property info this choice is assigned to is not of data type String</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="IntegerValue"
+                  apiName="IntegerValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Integer"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Integer value of this choice or null, if the property info this choice is assigned to is not of data type Integer</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ShortValue"
+                  apiName="ShortValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Short"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Short value of this choice or null, if the property info this choice is assigned to is not of data type Short</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="LongValue"
+                  apiName="LongValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Long"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Long value of this choice or null, if the property info this choice is assigned to is not of data type Long</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="FloatValue"
+                  apiName="FloatValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Float"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Float value of this choice or null, if the property info this choice is assigned to is not of data type Float</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DoubleValue"
+                  apiName="DoubleValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Double"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Double value of this choice or null, if the property info this choice is assigned to is not of data type Double</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="BooleanValue"
+                  apiName="BooleanValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Boolean value of this choice or null, if the property info this choice is assigned to is not of data type Boolean</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DateTimeValue"
+                  apiName="DateTimeValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="DateTime"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the DateTime value of this choice or null, if the property info this choice is assigned to is not of data type DateTime</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="BinaryValue"
+                  apiName="BinaryValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Binary"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the Binary value of this choice or null, if the property info this choice is assigned to is not of data type Binary</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ReferenceValue"
+                  apiName="ReferenceValue"
+                  readOnly="false"
+                  required="false"
+                  dataType="Reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Object">
+            <Abstract>the Reference value of this choice or null, if the property info this choice is assigned to is not of data type Reference</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+    </Class>
+
+
+<!-- ========================================================================================== -->
+<!--                                                                                            -->
+<!--                                   S E C T I O N   II.1                                     -->
+<!--                              Basic document management model                               -->
+<!--                                                                                            -->
+<!-- ========================================================================================== -->
+
+
+    <Class namespace="opendma" name="Repository" apiName="OdmaRepository" extendsNamespace="opendma" extendsName="Object" aspect="false" hidden="false" system="true">
+
+        <Description>A Repository represents a place where all Objects are stored. It often constitues a data isolation boundary where objects with different management requirements or access restrictions are separated into different repositories. Qualified names of classes and properties as well as unique object identifiers are only unique within a repository. They can be reused across different repositories. Object references are limited in scope within a single repository.</Description>
+
+        <Property namespace="opendma"
+                  name="RepositoryId"
+                  apiName="RepositoryId"
+                  readOnly="true"
+                  required="true"
+                  dataType="id"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>unique repository identifier</Abstract>
+            <Description>This identifier must be immutable during the lifetime of this repository. You can use it to refer to this repository and retrieve it again at a later time.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Name"
+                  apiName="Name"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the internal technical name of this repository</Abstract>
+            <Description>The name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="DisplayName"
+                  apiName="DisplayName"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the text shown to end users to refer to this repository</Abstract>
+            <Description>The name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RootClass"
+                  apiName="RootClass"
+                  readOnly="true"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>Valid class object describing the class hierarchy root</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RootAspects"
+                  apiName="RootAspects"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Class">
+            <Abstract>set of valid aspect objects without a super class</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RootFolder"
+                  apiName="RootFolder"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Folder">
+            <Abstract>Object that has the opendma:Folder aspect representing the single root if this repository has a dedicated folder tree, null otherwise</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="AllLegalHolds"
+                  apiName="AllLegalHolds"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="LegalHold">
+            <Abstract>Set of all legal holds defined in this repository</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="AuditStamped" apiName="OdmaAuditStamped" aspect="true" hidden="false" system="true">
+
+        <Description>Objects with this aspect record information about their creation and their last modification.</Description>
+
+        <Property namespace="opendma"
+                  name="CreatedAt"
+                  apiName="CreatedAt"
+                  readOnly="true"
+                  required="false"
+                  dataType="datetime"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the timestamp when this object has been created</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="CreatedBy"
+                  apiName="CreatedBy"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the User who created this object</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="LastModifiedAt"
+                  apiName="LastModifiedAt"
+                  readOnly="true"
+                  required="false"
+                  dataType="datetime"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the timestamp when this object has been modified the last time</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="LastModifiedBy"
+                  apiName="LastModifiedBy"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the user who modified this object the last time</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Document" apiName="OdmaDocument" aspect="true" hidden="false" system="true">
+
+        <Description>A Document is the atomic element users work on in a content based environment. It can be compared to a file in a file system. Unlike files, it may consist of multiple octet streams. These content streams can for example contain images of the individual pages that make up the document. A Document is able to keep track of its changes (versioning) and manage the access to it (checkin and checkout).</Description>
+
+        <Property namespace="opendma"
+                  name="Title"
+                  apiName="Title"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the title of this document</Abstract>
+            <Description>Typically a human friendly readable description of this document. Does not need to be a file name, but can be the file name.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Version"
+                  apiName="Version"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Identifier of this version consisting of a set of numbers separated by a point (e.g. 1.2.3)</Abstract>
+            <Description>This value is heavily vendor specific. You should not have any expectations of the format.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="VersionCollection"
+                  apiName="VersionCollection"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="VersionCollection">
+            <Abstract>reference to a opendma:VersionCollection object representing all versions of this document or null if versioning is not supported</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="VersionIndependentId"
+                  apiName="VersionIndependentId"
+                  readOnly="true"
+                  required="true"
+                  dataType="id"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the unique object identifier identifying this logical document independent from the specific version inside its opendma:Repository</Abstract>
+            <Description>Retrieving this Id from the Repository will result in the latest version</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="VersionIndependentGuid"
+                  apiName="VersionIndependentGuid"
+                  readOnly="true"
+                  required="true"
+                  dataType="guid"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the global unique object identifier globally identifying this logical document independent from the specific version</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ContentElements"
+                  apiName="ContentElements"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="ContentElement">
+            <Abstract>set of opendma:ContentElement objects representing the individual binary elements this document is made up of</Abstract>
+            <Description>Typically has only one element. Can contain more then one element in rare cases, e.g. if individual pages of a document are scanned as separate images</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="CombinedContentType"
+                  apiName="CombinedContentType"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the combined conent type of the whole Document, calculated from the content types of each ContentElement</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="PrimaryContentElement"
+                  apiName="PrimaryContentElement"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="ContentElement">
+            <Abstract>the dedicated primary ContentElement. May only be null if ContentElements is empty.</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="CheckedOut"
+                  apiName="CheckedOut"
+                  readOnly="true"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>indicates if this document is checked out</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="CheckedOutAt"
+                  apiName="CheckedOutAt"
+                  readOnly="true"
+                  required="false"
+                  dataType="datetime"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the timestamp when this version of the document has been checked out, null if this document is not checked out</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="CheckedOutBy"
+                  apiName="CheckedOutBy"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the user who checked out this version of this document, null if this document is not checked out</Abstract>
+            <Description>Full description follows.</Description>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="ContentElement" apiName="OdmaContentElement" aspect="true" hidden="false" system="true">
+
+        <Description>A ContentElement represents one atomic content element the Documents are made of. This base class defines the type of content and the position of this element in the sequence of all content elements.</Description>
+
+        <Property namespace="opendma"
+                  name="ContentType"
+                  apiName="ContentType"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the content type (aka MIME type) of the content represented by this element</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Position"
+                  apiName="Position"
+                  readOnly="true"
+                  required="false"
+                  dataType="integer"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the position of this element in the list of all content elements of the containing document</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="DataContentElement" apiName="OdmaDataContentElement" extendsNamespace="opendma" extendsName="ContentElement" aspect="true" hidden="false" system="true">
+
+        <Description>A DataContentElement represents one atomic octet stream. The binary data is stored together with meta data like size and filename</Description>
+
+        <Property namespace="opendma"
+                  name="Content"
+                  apiName="Content"
+                  readOnly="false"
+                  required="false"
+                  dataType="content"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the binary data of this content element</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Size"
+                  apiName="Size"
+                  readOnly="true"
+                  required="false"
+                  dataType="long"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the size of the data in number of octets</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="FileName"
+                  apiName="FileName"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the optional file name of the data</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="ReferenceContentElement" apiName="OdmaReferenceContentElement" extendsNamespace="opendma" extendsName="ContentElement" aspect="true" hidden="false" system="true">
+
+        <Description>A ReferenceContentElement represents a reference to external data. The reference is stored as URI to the content location.</Description>
+
+        <Property namespace="opendma"
+                  name="Location"
+                  apiName="Location"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the URI where the content is stored</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="VersionCollection" apiName="OdmaVersionCollection" aspect="true" hidden="false" system="true">
+
+        <Description>A VersionCollection represents the set of all versions of a Document. Based on the actual document management system, it can represent a single series of versions, a tree of version, or any other versioning concept.</Description>
+
+        <Property namespace="opendma"
+                  name="Versions"
+                  apiName="Versions"
+                  readOnly="true"
+                  required="true"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Document">
+            <Abstract>Set of all versions of a document</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Latest"
+                  apiName="Latest"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Document">
+            <Abstract>Latest version of a document</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Released"
+                  apiName="Released"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Document">
+            <Abstract>Latest released version of a document if a version has been released</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="InProgress"
+                  apiName="InProgress"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Document">
+            <Abstract>Latest checked out working copy of a document</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Container" apiName="OdmaContainer" aspect="true" hidden="false" system="true">
+
+        <Description>A Container holds a set of containable objects that are said to be contained in this Container. This list of containees is build up with Association objects based on references to the containmer and the containee. This allows an object to be contained in multiple Containers or in no Container at all. A Container does not enforce a loop-free single rooted tree. Use a folder instead for this requirement.</Description>
+
+        <Property namespace="opendma"
+                  name="Title"
+                  apiName="Title"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the title of this container</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Containees"
+                  apiName="Containees"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Containable">
+            <Abstract>the set of containable objects contained in this container</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Associations"
+                  apiName="Associations"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Association">
+            <Abstract>the set of associations between this container and the contained objects</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Folder" apiName="OdmaFolder" extendsNamespace="opendma" extendsName="Container" aspect="true" hidden="false" system="true">
+
+        <Description>A Folder is an extension of the Container forming one single rooted loop-free tree.</Description>
+
+        <Property namespace="opendma"
+                  name="Parent"
+                  apiName="Parent"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Folder">
+            <Abstract>the parent folder this folder is contained in</Abstract>
+            <Description>Following this property from folder object to folder object will ultimately lead to the single root folder of the Repository. This is the only folder having a null value for this property</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="SubFolders"
+                  apiName="SubFolders"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Folder">
+            <Abstract>Set of folders considered subfolders of this folder</Abstract>
+            <Description>Folders whose opendma:Parent references this folder should appear in this set. It may also contain folders with a different opendma:Parent to represent secondary or alternative parent relationships. The graph formed by all opendma:SubFolders references must be acyclic: no folder may be reachable from itself by following these references. A traversal may encounter the same folder through multiple paths. It is undefined whether these folders also appear in opendma:Containees or have corresponding association objects in opendma:Associations.</Description>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Containable" apiName="OdmaContainable" aspect="true" hidden="false" system="true">
+
+        <Description>The Containable aspect is used by all classes and aspects that can be contained in a Container.</Description>
+
+        <Property namespace="opendma"
+                  name="ContainedIn"
+                  apiName="ContainedIn"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Container">
+            <Abstract>the set of container objects this Containable is contained in</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ContainedInAssociations"
+                  apiName="ContainedInAssociations"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Association">
+            <Abstract>the set of associations that bind this Containable in the opendma:Conatiner objects</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Association" apiName="OdmaAssociation" aspect="true" hidden="false" system="true">
+
+        <Description>An Association represents the directed link between an opendma:Container and an opendma:Containable object.</Description>
+
+        <Property namespace="opendma"
+                  name="Name"
+                  apiName="Name"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>the name of this association</Abstract>
+            <Description>This name is used to refer to this specific association in the context of it's container and tell tem apart. Many systems pose additional constraints on this name.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Container"
+                  apiName="Container"
+                  readOnly="false"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Container">
+            <Abstract>the source of this directed link</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Containable"
+                  apiName="Containable"
+                  readOnly="false"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Containable">
+            <Abstract>the destination of this directed link</Abstract>
+        </Property>
+
+    </Class>
+
+
+<!-- ========================================================================================== -->
+<!--                                                                                            -->
+<!--                                   S E C T I O N   II.2                                     -->
+<!--                            Extended document management model                              -->
+<!--                                                                                            -->
+<!-- ========================================================================================== -->
+
+
+    <Class namespace="opendma" name="CompositeDocument" apiName="OdmaCompositeDocument" extendsNamespace="opendma" extendsName="Document" aspect="true" hidden="false" system="true">
+
+        <Description>A CompositeDocument extends Document with relationships to component documents. ComponentLinks is the authoritative relationship; Components is a derived property for convenience. Component links are not guaranteed to be loop free.</Description>
+
+        <Property namespace="opendma"
+                  name="Components"
+                  apiName="Components"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Document">
+            <Abstract>Set of directly contained/referenced child documents</Abstract>
+            <Description>This is a derived convenience property. The authoritative relationships are exposed by opendma:ComponentLinks.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ComponentLinks"
+                  apiName="ComponentLinks"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="ComponentLink">
+            <Abstract>Set of links between this Composite Document and the contained documents</Abstract>
+            <Description>These links define the authoritative component relationships. They are not guaranteed to be loop free.</Description>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="ComponentLink" apiName="OdmaComponentLink" aspect="true" hidden="false" system="true">
+
+        <Description>A ComponentLink represents a link from a composite document to a component document and defines its ordering among the components of that composite document.</Description>
+
+        <Property namespace="opendma"
+                  name="ParentComposite"
+                  apiName="ParentComposite"
+                  readOnly="false"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="CompositeDocument">
+            <Abstract>The Composite Document that owns this Link</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="Component"
+                  apiName="Component"
+                  readOnly="false"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Document">
+            <Abstract>Component Document contained in the Composite Document</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ComponentOrder"
+                  apiName="ComponentOrder"
+                  readOnly="false"
+                  required="true"
+                  dataType="integer"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Defines the component's ordering among the other components of the same parent composite document</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="LegalHold" apiName="OdmaLegalHold" aspect="true" hidden="false" system="true">
+
+        <Description>A LegalHold describes a legal hold and its relationships to the objects currently subject to that hold.</Description>
+
+        <Property namespace="opendma"
+                  name="HoldTitle"
+                  apiName="HoldTitle"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Display title of the hold</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="HoldDescription"
+                  apiName="HoldDescription"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Explanatory text describing the reason, case, or purpose of the hold</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="HoldObjects"
+                  apiName="HoldObjects"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Holdable">
+            <Abstract>Set of objects currently subject to the hold</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="HoldLinks"
+                  apiName="HoldLinks"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="HoldLink">
+            <Abstract>Set of links between this Hold and the objects under hold</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="HoldLink" apiName="OdmaHoldLink" aspect="true" hidden="false" system="true">
+
+        <Description>A HoldLink represents the link between a legal hold and an object subject to that hold.</Description>
+
+        <Property namespace="opendma"
+                  name="LegalHold"
+                  apiName="LegalHold"
+                  readOnly="false"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="LegalHold">
+            <Abstract>The Legal Hold that owns this Link</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="HoldObject"
+                  apiName="HoldObject"
+                  readOnly="false"
+                  required="true"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Holdable">
+            <Abstract>The object under legal hold</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Holdable" apiName="OdmaHoldable" aspect="true" hidden="false" system="true">
+
+        <Description>The Holdable aspect exposes the legal holds an object is currently subject to and the corresponding hold links.</Description>
+
+        <Property namespace="opendma"
+                  name="AppliedLegalHolds"
+                  apiName="AppliedLegalHolds"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="LegalHold">
+            <Abstract>The set of Legal Holds this object is currently subject to</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="LegalHoldLinks"
+                  apiName="LegalHoldLinks"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="HoldLink">
+            <Abstract>Set of links between this object and the Holds this object is subject to</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Note" apiName="OdmaNote" aspect="true" hidden="false" system="true">
+
+        <Description>A Note represents a textual note associated with a commentable object and defines its ordering among the notes of that object.</Description>
+
+        <Property namespace="opendma"
+                  name="NoteText"
+                  apiName="NoteText"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Plain text of this note</Abstract>
+            <Description>Implementations supporting rich text formats such as HTML or Markdown must also make the plain text available through this property.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="NoteOrder"
+                  apiName="NoteOrder"
+                  readOnly="false"
+                  required="true"
+                  dataType="integer"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Defines the note's ordering among the other notes of the same commentable object</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Commentable" apiName="OdmaCommentable" aspect="true" hidden="false" system="true">
+
+        <Description>The Commentable aspect exposes the notes associated with an object.</Description>
+
+        <Property namespace="opendma"
+                  name="Notes"
+                  apiName="Notes"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Note">
+            <Abstract>Set of notes associated with this object</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Annotation" apiName="OdmaAnnotation" aspect="true" hidden="false" system="true">
+
+        <Description>An Annotation represents graphical annotations associated with an object, optionally targeting a specific content element. It can expose native viewer-specific data and a portable XFDF representation.</Description>
+
+        <Property namespace="opendma"
+                  name="AnnotatedContent"
+                  apiName="AnnotatedContent"
+                  readOnly="false"
+                  required="false"
+                  dataType="reference"
+                  multiValue="false"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="ContentElement">
+            <Abstract>The content element this annotation applies to, or null for primary content element</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="AnnotationData"
+                  apiName="AnnotationData"
+                  readOnly="false"
+                  required="false"
+                  dataType="content"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>The native viewer specific data</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="AnnotationFormat"
+                  apiName="AnnotationFormat"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>The format of the native viewer specific data</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="PortableAnnotation"
+                  apiName="PortableAnnotation"
+                  readOnly="false"
+                  required="false"
+                  dataType="content"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>An XFDF 3.0 document conforming to ISO 19444-1:2019 that represents the graphical annotations</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Annotatable" apiName="OdmaAnnotatable" aspect="true" hidden="false" system="true">
+
+        <Description>The Annotatable aspect exposes the graphical annotations associated with an object.</Description>
+
+        <Property namespace="opendma"
+                  name="Annotations"
+                  apiName="Annotations"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Annotation">
+            <Abstract>Set of graphical annotations associated with this object</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Renditionable" apiName="OdmaRenditionable" aspect="true" hidden="false" system="true">
+
+        <Description>The Renditionable aspect exposes the renditions derived from an object.</Description>
+
+        <Property namespace="opendma"
+                  name="Renditions"
+                  apiName="Renditions"
+                  readOnly="true"
+                  required="false"
+                  dataType="reference"
+                  multiValue="true"
+                  hidden="false"
+                  system="true"
+                  referenceNamespace="opendma"
+                  referenceName="Rendition">
+            <Abstract>Set of renditions derived from this object</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="Rendition" apiName="OdmaRendition" aspect="true" hidden="false" system="true">
+
+        <Description>A Rendition represents an alternative representation of an object. Repositories can accept externally provided renditions or generate them internally, either upfront or on request. If a server knows that it cannot provide a rendition, it should not expose a Rendition object for that type of rendition.</Description>
+
+        <Property namespace="opendma"
+                  name="RenditionData"
+                  apiName="RenditionData"
+                  readOnly="false"
+                  required="false"
+                  dataType="content"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Binary data of rendition, if online</Abstract>
+            <Description>Reading this property when the rendition is not yet available requests its generation, unless opendma:RenditionFailed is true. The read may take longer than usual, time out, or fail with an error.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RenditionContentType"
+                  apiName="RenditionContentType"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>The content type (aka MIME type) of the rendition data</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RenditionName"
+                  apiName="RenditionName"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Internal name of this rendition</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RenditionOnLine"
+                  apiName="RenditionOnLine"
+                  readOnly="false"
+                  required="true"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates if the rendition data is available on the server, or if it is created on request</Abstract>
+            <Description>A true value indicates that the rendition is available on the server and can be downloaded immediately. Setting this property to true requests background generation if the rendition is not yet available, unless opendma:RenditionFailed is true.</Description>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="RenditionFailed"
+                  apiName="RenditionFailed"
+                  readOnly="true"
+                  required="false"
+                  dataType="boolean"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Indicates that the generation of this rendition has failed</Abstract>
+            <Description>A true value indicates that the server has already tried to generate this rendition and failed. The server will not attempt to generate it again when requested.</Description>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="EffectiveAccess" apiName="OdmaEffectiveAccess" aspect="true" hidden="false" system="true">
+
+        <Description>The EffectiveAccess aspect exposes read permissions for an individual object. A user has read access if its user ID or one of its group IDs is contained in ReadAllowedPrincipals, but none of them is contained in ReadDeniedPrincipals.</Description>
+
+        <Property namespace="opendma"
+                  name="ReadAllowedPrincipals"
+                  apiName="ReadAllowedPrincipals"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="true"
+                  hidden="false"
+                  system="true">
+            <Abstract>Set of principal IDs with read access to this object</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="ReadDeniedPrincipals"
+                  apiName="ReadDeniedPrincipals"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="true"
+                  hidden="false"
+                  system="true">
+            <Abstract>Set of principal IDs which are explicitly denied read access to this object</Abstract>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="TypeBasedAccess" apiName="OdmaTypeBasedAccess" aspect="true" hidden="false" system="true">
+
+        <Description>The TypeBasedAccess aspect is applied to opendma:Class instances to expose read permissions for instances of that class. A user has read access if its user ID or one of its group IDs is contained in InstanceReadAllowedPrincipals, but none of them is contained in InstanceReadDeniedPrincipals. InstanceAccessEvaluationMode determines whether item-based or type-based permissions are evaluated.</Description>
+
+        <Property namespace="opendma"
+                  name="InstanceReadAllowedPrincipals"
+                  apiName="InstanceReadAllowedPrincipals"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="true"
+                  hidden="false"
+                  system="true">
+            <Abstract>Set of principal IDs with read access to instances of this class</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="InstanceReadDeniedPrincipals"
+                  apiName="InstanceReadDeniedPrincipals"
+                  readOnly="true"
+                  required="false"
+                  dataType="string"
+                  multiValue="true"
+                  hidden="false"
+                  system="true">
+            <Abstract>Set of principal IDs which are explicitly denied read access to instances of this class</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="InstanceAccessEvaluationMode"
+                  apiName="InstanceAccessEvaluationMode"
+                  readOnly="true"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Defines how EffectiveAccess and TypeBasedAccess are evaluated in access decisions</Abstract>
+            <Description>The value "item" uses only opendma:EffectiveAccess and ignores opendma:TypeBasedAccess. The value "type" uses only opendma:TypeBasedAccess and ignores opendma:EffectiveAccess.</Description>
+        </Property>
+
+    </Class>
+
+
+    <Class namespace="opendma" name="SearchTemplate" apiName="OdmaSearchTemplate" aspect="true" hidden="false" system="true">
+
+        <Description>A SearchTemplate describes a reusable search template whose content follows the OpenDMA Portable Search Template Format (OPSTF).</Description>
+
+        <Property namespace="opendma"
+                  name="SearchTemplateName"
+                  apiName="SearchTemplateName"
+                  readOnly="false"
+                  required="true"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Display name of this search template</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="SearchTemplateDescription"
+                  apiName="SearchTemplateDescription"
+                  readOnly="false"
+                  required="false"
+                  dataType="string"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Description of this search template</Abstract>
+        </Property>
+
+        <Property namespace="opendma"
+                  name="PortableSearchTemplate"
+                  apiName="PortableSearchTemplate"
+                  readOnly="false"
+                  required="true"
+                  dataType="content"
+                  multiValue="false"
+                  hidden="false"
+                  system="true">
+            <Abstract>Search template in the OpenDMA Portable Search Template Format (OPSTF), defined in Section III.3</Abstract>
+            <Description>The content is a JSON object in the OpenDMA Portable Search Template Format (OPSTF), defined in Section III.3. Instantiating the template with user input produces an OpenDMA Object Search Expression in the opendma:ose query language.</Description>
+        </Property>
+
+    </Class>
+
+
+</ApiDescription>
