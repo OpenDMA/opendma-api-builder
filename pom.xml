@@ -33,9 +33,9 @@
   </developers>
 
   <scm>
+    <connection>scm:git:https://github.com/OpenDMA/opendma-api-builder.git</connection>
+    <developerConnection>scm:git:https://github.com/OpenDMA/opendma-api-builder.git</developerConnection>
     <url>https://github.com/OpenDMA/opendma-api-builder</url>
-    <connection>scm:git:git://github.com/OpenDMA/opendma-api-builder.git</connection>
-    <developerConnection>scm:git:ssh://git@github.com/OpenDMA/opendma-api-builder.git</developerConnection>
     <tag>HEAD</tag>
   </scm>
 
@@ -68,7 +68,7 @@
         <artifactId>maven-release-plugin</artifactId>
         <version>3.1.1</version>
         <configuration>
-          <pushChanges>false</pushChanges>
+          <pushChanges>true</pushChanges>
           <localCheckout>false</localCheckout>
           <autoVersionSubmodules>true</autoVersionSubmodules>
           <tagNameFormat>@{project.version}</tagNameFormat>
